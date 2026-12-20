@@ -1,0 +1,50 @@
+import 'package:app_l10n/app_l10n.dart';
+import 'package:flutter/material.dart';
+
+import 'setup_section_widget.dart';
+
+class SetupAdvancedTabComponent extends StatelessWidget {
+  const SetupAdvancedTabComponent({
+    super.key,
+    required this.launchArguments,
+    required this.environmentVariableLines,
+  });
+
+  final TextEditingController launchArguments;
+  final TextEditingController environmentVariableLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SetupSectionWidget(
+          title: l10n.launch_arguments,
+          child: TextField(
+            controller: launchArguments,
+            decoration: const InputDecoration(
+              hintText: '-windowed -nointro',
+              border: OutlineInputBorder(),
+            ),
+          ),
+        ),
+        SetupSectionWidget(
+          title: l10n.environment_variables,
+          child: TextField(
+            controller: environmentVariableLines,
+            minLines: 5,
+            maxLines: 5,
+            style: const TextStyle(fontFamily: 'monospace'),
+            decoration: InputDecoration(
+              helperText: l10n.one_name_value_per_line,
+              hintText: 'DXVK_HUD=fps\nPROTON_ENABLE_NVAPI=1',
+              border: const OutlineInputBorder(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

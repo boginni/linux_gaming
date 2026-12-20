@@ -1,0 +1,1 @@
+enum RunnerKindEnum { proton, wine }

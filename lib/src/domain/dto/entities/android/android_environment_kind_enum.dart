@@ -1,0 +1,1 @@
+enum AndroidEnvironmentKindEnum { emulator, waydroid }

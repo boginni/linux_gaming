@@ -1,0 +1,346 @@
+{
+  "locale_name": "English",
+  "locale": "EN",
+  "app_title": "Linux Gaming",
+  "unknown_error": "Unknown error",
+  "loading": "Loading",
+  "runners": "Runners",
+  "proton": "Proton",
+  "wine": "Wine",
+  "unknown_version": "Unknown version",
+  "in_the_app_folder": "In the app folder",
+  "from_steam": "From Steam",
+  "installed_on_the_system": "Installed on the system",
+  "umu_launcher_x": "umu-launcher {x}",
+  "@umu_launcher_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "umu_launcher_is_not_installed": "umu-launcher is not installed",
+  "proton_builds_need_umu_launcher": "Proton builds need it to run games. Install it from your distribution's packages.",
+  "no_proton_or_wine_found": "No Proton or Wine found",
+  "running_games_needs_linux": "Running games needs Linux",
+  "could_not_find_the_runners": "Could not find the runners",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "system_theme": "System",
+  "light_theme": "Light",
+  "dark_theme": "Dark",
+  "language": "Language",
+  "system_language": "System language",
+  "could_not_load_or_save_settings": "Could not load or save the settings",
+  "library": "Library",
+  "your_library_is_empty": "Your library is empty",
+  "add_windows_game_or_android_app": "Add a Windows game (.exe) or an Android app (.apk). The first time, you choose how it runs.",
+  "choose_exe_or_apk": "Choose a .exe or .apk",
+  "add_game": "Add game",
+  "games_and_apps": "Games and apps",
+  "could_not_load_the_library": "Could not load the library",
+  "windows_game": "Windows game",
+  "android_app": "Android app",
+  "set_up": "Set up",
+  "name_in_library": "Name in the library",
+  "add_to_library": "Add to library",
+  "no_file_was_given": "No file was given",
+  "this_file_no_longer_exists": "This file no longer exists",
+  "only_exe_and_apk_can_be_set_up": "Only .exe and .apk files can be set up",
+  "could_not_read_this_file": "Could not read this file",
+  "could_not_add_to_library": "Could not add it to the library",
+  "home_folder": "Home",
+  "desktop": "Desktop",
+  "documents": "Documents",
+  "downloads": "Downloads",
+  "music": "Music",
+  "pictures": "Pictures",
+  "videos": "Videos",
+  "open": "Open",
+  "save": "Save",
+  "select_folder": "Select folder",
+  "cancel": "Cancel",
+  "search_this_folder": "Search this folder",
+  "up_one_folder": "Up one folder",
+  "show_hidden_files": "Show hidden files",
+  "new_folder": "New folder",
+  "folder_name": "Folder name",
+  "create": "Create",
+  "could_not_create_the_folder": "Could not create the folder",
+  "file_name": "File name",
+  "replace": "Replace",
+  "x_already_exists": "{x} already exists. Replace it?",
+  "@x_already_exists": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "nothing_to_pick_here": "Nothing to pick here",
+  "could_not_open_this_folder": "Could not open this folder",
+  "try_again": "Try again",
+  "quit": "Quit",
+  "background": "Background",
+  "keep_running_in_background": "Keep running in the background",
+  "closing_window_keeps_app_in_tray": "Closing the window keeps the app in the tray, ready to launch games",
+  "start_at_login": "Start at login",
+  "opens_in_tray_when_you_log_in": "Opens in the tray when you log in",
+  "where_the_game_lives": "Where the game lives",
+  "keep_it_where_it_is": "Keep it where it is",
+  "copy_to_games_folder": "Copy to the Games folder",
+  "copies_x_files_y_into_z": "Copies {x} files ({y}) into {z}. The original stays where it is.",
+  "@copies_x_files_y_into_z": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      },
+      "z": {
+        "type": "String"
+      }
+    }
+  },
+  "measuring_the_game_folder": "Measuring the game folder…",
+  "change_folder": "Change folder",
+  "runner": "Runner",
+  "no_proton_or_wine_to_run_it": "No Proton or Wine to run it. Install one, then set the game up again.",
+  "icon": "Icon",
+  "choose_image": "Choose image",
+  "images": "Images",
+  "copying_x_percent": "Copying… {x}%",
+  "@copying_x_percent": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "x_is_already_in_games_folder": "{x} is already in the Games folder",
+  "@x_is_already_in_games_folder": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "play": "Play",
+  "running": "Running",
+  "set_up_again": "Set up again",
+  "remove_from_library": "Remove from library",
+  "add_and_play": "Add and play",
+  "just_play": "Just play",
+  "android": "Android",
+  "android_emulator": "Android Emulator",
+  "waydroid": "Waydroid",
+  "android_environment": "Android environment",
+  "android_emulator_description": "Virtual devices from the Android SDK. Each runs its own Android version, with hardware acceleration through KVM.",
+  "waydroid_description": "A full Android running in a container on the Linux kernel. Fast, but its setup needs root.",
+  "android_apps_run_in_the_emulator_or_waydroid": "Android apps run in the Android Emulator or in Waydroid. Nothing is searched until you ask.",
+  "find_where_android_apps_can_run": "Find where Android apps can run",
+  "find_android_environments": "Find Android environments",
+  "find_android_environments_again": "Find Android environments again",
+  "android_version_known_once_started": "Android version known once it has started",
+  "play_store": "Play Store",
+  "could_not_look_for_android_environments": "Could not look for Android environments",
+  "no_android_environments_searched_yet": "Android environments weren't searched for yet",
+  "no_android_environments_found": "No Android Emulator device or Waydroid was found",
+  "choose_an_android_environment": "Choose an Android environment",
+  "built_for_arm_may_run_slower": "Built for ARM only: it runs through translation, maybe slower or not at all.",
+  "uses_play_services_this_environment_lacks": "Uses Google Play Services, which this environment lacks.",
+  "uses_play_services": "Uses Play Services",
+  "runs_on_any_processor": "Runs on any processor",
+  "choose_a_runner": "Choose a runner",
+  "find_runners": "Find runners",
+  "find_runners_again": "Find runners again",
+  "no_runners_searched_yet": "Runners weren't searched for yet",
+  "find_proton_and_wine_on_this_computer": "Find Proton and Wine on this computer",
+  "runners_are_searched_only_when_you_ask": "Runners are searched for only when you ask.",
+  "install_proton_or_wine_then_search_again": "Install a Proton build (for example through Steam) or Wine, then search again.",
+  "remove_this_copy": "Remove this copy",
+  "only_the_app_folder_copy_is_deleted": "Only the copy in the app folder is deleted. Games set to use it need another runner.",
+  "remove": "Remove",
+  "could_not_finish_this": "Could not finish this",
+  "android_api_x": "Android API {x}",
+  "@android_api_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "needs_android_api_x": "Needs API {x}",
+  "@needs_android_api_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "remove_the_copy_of_x": "Remove the copy of {x}?",
+  "@remove_the_copy_of_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "version_x": "Version {x}",
+  "@version_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "no_virtual_devices_yet": "No virtual devices yet.",
+  "the_android_sdk_was_not_found": "The Android SDK wasn't found.",
+  "waydroid_is_not_installed": "Waydroid isn't installed.",
+  "run_these_in_a_terminal": "Run these in a terminal, in order. The app never runs them for you.",
+  "read_the_official_guide": "Read the official guide",
+  "add_waydroid_repository": "Add Waydroid's package repository",
+  "install_waydroid": "Install Waydroid",
+  "download_android_into_waydroid_with_google_apps": "Download Android into Waydroid, with Google apps",
+  "start_waydroid_now_and_at_boot": "Start Waydroid now and at every boot",
+  "install_android_studio": "Install Android Studio, which brings the emulator",
+  "download_an_android_image": "Download the emulator and an Android 15 image",
+  "create_a_virtual_device": "Create a virtual device from it",
+  "needs_root": "Needs root",
+  "open_link": "Open link",
+  "copy_command": "Copy command",
+  "command_copied": "Command copied",
+  "show_in_files": "Show in files",
+  "show_game_in_files": "Show the game in files",
+  "show_wine_prefix_in_files": "Show its Wine prefix in files",
+  "runners_are_used_where_they_are": "Runners are used where they are. Nothing is copied unless you choose to.",
+  "copy_into_the_app_keeps_it_working": "\"Copy into the app\" makes the app's own copy: it keeps working if Steam updates or removes that build, and you can keep several versions side by side.",
+  "copies_are_kept_in": "Copies are kept in:",
+  "copy_into_the_app": "Copy into the app",
+  "copied": "Copied",
+  "window": "Window",
+  "like_the_game_wants": "Like the game wants",
+  "fixed_size_window": "Fixed-size window",
+  "gamescope": "Gamescope",
+  "the_game_picks_its_own_window": "The game opens its window or goes fullscreen on its own.",
+  "the_game_runs_inside_a_window_of_this_size": "The game runs inside a window of this size (Wine's virtual desktop). Useful when a game goes fullscreen at the wrong size.",
+  "gamescope_runs_the_game_at_this_size": "Gamescope runs the game at this size in its own window. Needs gamescope installed.",
+  "width": "Width",
+  "height": "Height",
+  "extras": "Extras",
+  "mangohud": "MangoHud",
+  "shows_fps_and_temperatures_over_the_game": "Shows FPS, CPU and GPU use over the game. Needs mangohud installed.",
+  "gamemode": "GameMode",
+  "asks_the_system_for_full_performance": "Asks the system for full performance while the game runs. Needs gamemode installed.",
+  "advanced": "Advanced",
+  "launch_arguments_and_environment_variables": "Launch arguments and environment variables",
+  "launch_arguments": "Launch arguments",
+  "environment_variables": "Environment variables",
+  "one_name_value_per_line": "One NAME=value per line",
+  "x_is_not_installed": "{x} is not installed. Install it, or turn it off above.",
+  "@x_is_not_installed": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "start": "Start",
+  "starting": "Starting…",
+  "general": "General",
+  "window_and_performance": "Window and performance",
+  "app_details": "App details",
+  "launch_options": "Launch options",
+  "launch_options_for_x": "Launch options for {x}",
+  "@launch_options_for_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "x_is_running_options_apply_next_start": "{x} is running now. These options apply the next time it starts.",
+  "@x_is_running_options_apply_next_start": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "used_the_next_time_the_device_starts": "Used every time the app starts this device.",
+  "graphics": "Graphics",
+  "graphics_card": "Graphics card",
+  "automatic": "Automatic",
+  "software": "Software",
+  "memory_in_mb": "Memory (MB)",
+  "cpu_cores": "CPU cores",
+  "device_default": "Device default",
+  "cold_boot_every_time": "Cold boot every time",
+  "save_state_when_closed": "Save state when closed",
+  "show_boot_animation": "Show boot animation",
+  "play_sound": "Play sound",
+  "extra_emulator_arguments": "Extra emulator arguments",
+  "running_android_api_x": "Running · API {x}",
+  "@running_android_api_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "x_is_already_running_the_app_opens_in_it": "{x} is already running. The app is installed and opened in it; no new emulator starts.",
+  "@x_is_already_running_the_app_opens_in_it": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "x_is_off_it_starts_first": "{x} is off. It starts first (this can take a minute), then the app opens in it.",
+  "@x_is_off_it_starts_first": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "waydroid_session_starts_first": "Waydroid isn't running. Its session starts first, then the app opens in it.",
+  "looking_for_its_icon": "Looking for its icon…",
+  "look_for_its_icon_in_the_file": "Look for its icon in the file",
+  "stop": "Stop",
+  "stopping": "Stopping…",
+  "off": "Off",
+  "force_stop": "Force stop",
+  "starting_in_x_cancel": "Starting in {x}… Cancel",
+  "@starting_in_x_cancel": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "force_stop_x": "Force stop {x}?",
+  "@force_stop_x": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "force_stop_closes_it_at_once": "It closes at once, like pulling the plug: anything not saved inside Android is lost, and the next start may take longer. Use Stop to close it normally.",
+  "save_changes": "Save changes",
+  "emulator_screen": "Emulator screen",
+  "show_its_screen_in_this_app": "Show its screen in this app",
+  "no_emulator_was_given": "No emulator was given",
+  "this_emulator_is_not_running": "This emulator isn't running",
+  "start_it_on_the_android_page_then_try_again": "Start it on the Android page, then try again.",
+  "could_not_show_the_emulator_screen": "Could not show the emulator's screen",
+  "back": "Back",
+  "home": "Home",
+  "recent_apps": "Recent apps",
+  "turn_the_screen": "Turn the screen",
+  "press_a_key": "Press a key",
+  "ctrl_click_holds_a_finger_shift_click_binds_a_key": "Ctrl+click: hold a finger there  ·  Shift+click, then a key: that key presses there  ·  Esc: lift held fingers"
+}
