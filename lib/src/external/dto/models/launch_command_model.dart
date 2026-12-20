@@ -31,8 +31,8 @@ class LaunchCommandModel {
     final width = '${launchOptions.windowWidth}';
     final height = '${launchOptions.windowHeight}';
     final windowMode = launchOptions.windowMode;
-    final usesVirtualDesktop = windowMode == WindowModeEnum.wineVirtualDesktop;
-    final usesGamescope = windowMode == WindowModeEnum.gamescope;
+    final isInVirtualDesktop = windowMode == WindowModeEnum.wineVirtualDesktop;
+    final isInGamescope = windowMode == WindowModeEnum.gamescope;
     final gameArguments = splitLaunchArguments(launchOptions.launchArguments);
 
     return LaunchCommandModel(
@@ -41,7 +41,7 @@ class LaunchCommandModel {
         '-C',
         gameFolder,
         if (launchOptions.usesGameMode) 'gamemoderun',
-        if (usesGamescope) ...[
+        if (isInGamescope) ...[
           'gamescope',
           '-W',
           width,
@@ -54,7 +54,7 @@ class LaunchCommandModel {
           '--',
         ],
         ...runnerCommand,
-        if (usesVirtualDesktop) ...[
+        if (isInVirtualDesktop) ...[
           'explorer',
           '/desktop=$virtualDesktopName,$windowSize',
         ],
@@ -68,7 +68,7 @@ class LaunchCommandModel {
       },
       toolsThatMustBeInstalled: [
         if (launchOptions.usesGameMode) 'gamemoderun',
-        if (usesGamescope) 'gamescope',
+        if (isInGamescope) 'gamescope',
         if (launchOptions.usesMangoHud) 'mangohud',
       ],
     );

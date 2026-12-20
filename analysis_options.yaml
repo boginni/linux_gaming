@@ -50,6 +50,10 @@ plugins:
       doc_comment_shape: true
       max_two_plain_checks: true
       plain_collection_elements: true
+      repository_takes_no_functions: true
+      data_store_holds_state: true
+      factory_without_io: true
+      repository_methods_return_future: true
 
 analyzer:
   errors:

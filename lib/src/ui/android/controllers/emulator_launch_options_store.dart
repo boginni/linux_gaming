@@ -22,29 +22,29 @@ class EmulatorLaunchOptionsStore extends ChangeNotifier {
 
   bool get startsFromColdBoot => _startsFromColdBoot;
 
-  set startsFromColdBoot(bool startsFromColdBoot) {
-    _startsFromColdBoot = startsFromColdBoot;
+  set startsFromColdBoot(bool shouldStartFromColdBoot) {
+    _startsFromColdBoot = shouldStartFromColdBoot;
     notifyListeners();
   }
 
   bool get savesStateOnExit => _savesStateOnExit;
 
-  set savesStateOnExit(bool savesStateOnExit) {
-    _savesStateOnExit = savesStateOnExit;
+  set savesStateOnExit(bool shouldSaveStateOnExit) {
+    _savesStateOnExit = shouldSaveStateOnExit;
     notifyListeners();
   }
 
   bool get showsBootAnimation => _showsBootAnimation;
 
-  set showsBootAnimation(bool showsBootAnimation) {
-    _showsBootAnimation = showsBootAnimation;
+  set showsBootAnimation(bool shouldShowBootAnimation) {
+    _showsBootAnimation = shouldShowBootAnimation;
     notifyListeners();
   }
 
   bool get playsAudio => _playsAudio;
 
-  set playsAudio(bool playsAudio) {
-    _playsAudio = playsAudio;
+  set playsAudio(bool shouldPlayAudio) {
+    _playsAudio = shouldPlayAudio;
     notifyListeners();
   }
 

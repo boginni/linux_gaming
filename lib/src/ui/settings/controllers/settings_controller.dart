@@ -30,15 +30,15 @@ class SettingsController {
       settings.set(AppearanceSettings.language, language);
 
   Future<void> setKeepsRunningInBackground(
-    bool keepsRunningInBackground, {
+    bool shouldKeepRunningInBackground, {
     required TrayMenuEntity trayMenu,
   }) async {
     settings.set(
       LinuxGamingSettings.keepsRunningInBackground,
-      keepsRunningInBackground,
+      shouldKeepRunningInBackground,
     );
 
-    final trayResult = keepsRunningInBackground
+    final trayResult = shouldKeepRunningInBackground
         ? await trayRepository.keepRunning(trayMenu)
         : await trayRepository.stopKeepingRunning();
 
@@ -47,11 +47,11 @@ class SettingsController {
     }
   }
 
-  Future<void> setStartsAtLogin(bool startsAtLogin) async {
-    settings.set(LinuxGamingSettings.startsAtLogin, startsAtLogin);
+  Future<void> setStartsAtLogin(bool shouldStartAtLogin) async {
+    settings.set(LinuxGamingSettings.startsAtLogin, shouldStartAtLogin);
 
     final loginStartResult = await loginStartRepository.setStartsAtLogin(
-      startsAtLogin,
+      shouldStartAtLogin,
     );
 
     if (loginStartResult.isFailure) {

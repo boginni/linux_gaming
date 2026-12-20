@@ -5,7 +5,5 @@ import '../dto/params/library/play_game_params_entity.dart';
 abstract interface class GameLaunchRepository {
   Future<Result<void>> play(PlayGameParamsEntity params);
 
-  Set<String> get runningGameIds;
-
   Stream<Set<String>> watchRunningGameIds();
 }

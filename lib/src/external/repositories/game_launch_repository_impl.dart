@@ -63,13 +63,13 @@ class GameLaunchRepositoryImpl implements GameLaunchRepository {
     );
 
     store.processesByGameId[params.gameId] = startedGame;
-    store.announceRunningGameIds();
+    store.runningGameIdsChanges.add(store.runningGameIds);
     unawaited(startedGame.stdout.drain<void>());
     unawaited(startedGame.stderr.drain<void>());
     unawaited(
       startedGame.exitCode.then((exitCode) {
         store.processesByGameId.remove(params.gameId);
-        store.announceRunningGameIds();
+        store.runningGameIdsChanges.add(store.runningGameIds);
       }),
     );
 
@@ -91,7 +91,7 @@ class GameLaunchRepositoryImpl implements GameLaunchRepository {
     }
 
     store.startingGameIds.add(params.gameId);
-    store.announceRunningGameIds();
+    store.runningGameIdsChanges.add(store.runningGameIds);
 
     try {
       final packageName = params.androidPackageName ?? '';
@@ -114,16 +114,18 @@ class GameLaunchRepositoryImpl implements GameLaunchRepository {
       }
     } finally {
       store.startingGameIds.remove(params.gameId);
-      store.announceRunningGameIds();
+      store.runningGameIdsChanges.add(store.runningGameIds);
     }
 
     return const Result.success();
   }
 
   @override
-  Set<String> get runningGameIds => store.runningGameIds;
-
-  @override
-  Stream<Set<String>> watchRunningGameIds() =>
-      store.runningGameIdsChanges.stream;
+  Stream<Set<String>> watchRunningGameIds() {
+    return Stream.multi((watcher) {
+      watcher
+        ..add(store.runningGameIds)
+        ..addStream(store.runningGameIdsChanges.stream);
+    });
+  }
 }

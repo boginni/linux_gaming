@@ -41,7 +41,7 @@ The hand-written base (`ui/app`, `ui/runners`, `ui/settings`, `ui/splash`, `doma
 
 ```bash
 flutter pub get
-dart analyze                      # also runs architecture_lints; 6 known issues, all in packages/app_design_system and app_assets (see above)
+dart analyze                      # also runs architecture_lints; 7 known issues: 3 in packages/app_design_system and app_assets (see above), 2 setter `value`s (a lint bug) and `copyGameFolder`'s `onProgress` (see lint_implementation.md)
 flutter test                      # all passing
 flutter test --update-goldens
 python3 tool/make_app_icon.py     # redraws the app icon for every platform, and the tray icon

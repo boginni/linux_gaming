@@ -46,8 +46,8 @@ class SetupLocationComponent extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: RadioGroup<bool>(
           groupValue: copiesToGamesFolder,
-          onChanged: (copiesToGamesFolder) {
-            onCopiesToGamesFolderChanged(copiesToGamesFolder ?? false);
+          onChanged: (shouldCopyToGamesFolder) {
+            onCopiesToGamesFolderChanged(shouldCopyToGamesFolder ?? false);
           },
           child: Column(
             children: [

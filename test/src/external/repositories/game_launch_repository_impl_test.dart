@@ -120,6 +120,7 @@ void main() {
       await pumpEventQueue();
 
       expect(runningGameIdsSeen, [
+        <String>{},
         {'hollow-1'},
         <String>{},
       ]);
@@ -170,6 +171,17 @@ void main() {
       final result = await repository.play(androidApp);
 
       expect(result.failure, isA<AndroidEnvironmentNotFoundFailure>());
+    },
+  );
+
+  test(
+    'given a game already starting when its running games are watched then the first event holds it',
+    () async {
+      store.startingGameIds.add('puzzle-1');
+
+      final firstRunningGameIds = await repository.watchRunningGameIds().first;
+
+      expect(firstRunningGameIds, {'puzzle-1'});
     },
   );
 }

@@ -264,12 +264,12 @@ class SetupController {
     }
   }
 
-  Future<void> chooseToCopyToGamesFolder(bool copiesToGamesFolder) async {
-    store.copiesToGamesFolder = copiesToGamesFolder;
+  Future<void> chooseToCopyToGamesFolder(bool shouldCopyToGamesFolder) async {
+    store.copiesToGamesFolder = shouldCopyToGamesFolder;
 
     final state = store.state;
     final needsFolderSummary =
-        copiesToGamesFolder &&
+        shouldCopyToGamesFolder &&
         state is SetupStoreSuccessState &&
         state.folderSummary == null;
 
@@ -338,13 +338,13 @@ class SetupController {
     final typedName = store.nameInLibrary.text.trim();
     final nameInLibrary = typedName.isEmpty ? gameFile.name : typedName;
     final gamesFolder = store.gamesFolder;
-    final copiesToGamesFolder =
+    final canCopyToGamesFolder =
         store.copiesToGamesFolder && gamesFolder != null;
     var gameFilePath = gameFile.path;
 
     store.state = state.copyWith(isWorking: true);
 
-    if (copiesToGamesFolder) {
+    if (canCopyToGamesFolder) {
       final copyResult = await gameFileRepository.copyGameFolder(
         CopyGameFolderParamsEntity(
           gameFilePath: gameFile.path,

@@ -43,11 +43,11 @@ class SetupLaunchOptionsController {
     store.windowHeight.text = '$height';
   }
 
-  void chooseToUseMangoHud(bool usesMangoHud) {
-    store.usesMangoHud = usesMangoHud;
+  void chooseToUseMangoHud(bool shouldUseMangoHud) {
+    store.usesMangoHud = shouldUseMangoHud;
   }
 
-  void chooseToUseGameMode(bool usesGameMode) {
-    store.usesGameMode = usesGameMode;
+  void chooseToUseGameMode(bool shouldUseGameMode) {
+    store.usesGameMode = shouldUseGameMode;
   }
 }

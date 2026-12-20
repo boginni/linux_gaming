@@ -11,7 +11,7 @@ class LoginStartRepositoryImpl implements LoginStartRepository {
   final HostPlatformDatasource host;
 
   @override
-  Future<Result<void>> setStartsAtLogin(bool startsAtLogin) async {
+  Future<Result<void>> setStartsAtLogin(bool shouldStartAtLogin) async {
     try {
       final isRunningOnLinux = host.platform == HostPlatformEnum.linux;
       final autostartFile = datasource.autostartFile;
@@ -20,7 +20,7 @@ class LoginStartRepositoryImpl implements LoginStartRepository {
         return const Result.success();
       }
 
-      if (startsAtLogin) {
+      if (shouldStartAtLogin) {
         await datasource.writeAutostartFile(autostartFile);
 
         return const Result.success();

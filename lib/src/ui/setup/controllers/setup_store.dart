@@ -40,8 +40,8 @@ class SetupStore extends ChangeNotifier
 
   bool get copiesToGamesFolder => _copiesToGamesFolder;
 
-  set copiesToGamesFolder(bool copiesToGamesFolder) {
-    _copiesToGamesFolder = copiesToGamesFolder;
+  set copiesToGamesFolder(bool shouldCopyToGamesFolder) {
+    _copiesToGamesFolder = shouldCopyToGamesFolder;
     notifyListeners();
   }
 
@@ -82,15 +82,15 @@ class SetupStore extends ChangeNotifier
 
   bool get usesMangoHud => _usesMangoHud;
 
-  set usesMangoHud(bool usesMangoHud) {
-    _usesMangoHud = usesMangoHud;
+  set usesMangoHud(bool shouldUseMangoHud) {
+    _usesMangoHud = shouldUseMangoHud;
     notifyListeners();
   }
 
   bool get usesGameMode => _usesGameMode;
 
-  set usesGameMode(bool usesGameMode) {
-    _usesGameMode = usesGameMode;
+  set usesGameMode(bool shouldUseGameMode) {
+    _usesGameMode = shouldUseGameMode;
     notifyListeners();
   }
 

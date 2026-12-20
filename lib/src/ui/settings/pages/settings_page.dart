@@ -64,9 +64,9 @@ class SettingsPage extends StatelessWidget {
               LinuxGamingSettings.keepsRunningInBackground,
             ),
             startsAtLogin: settings.get(LinuxGamingSettings.startsAtLogin),
-            onKeepsRunningInBackgroundChanged: (keepsRunningInBackground) {
+            onKeepsRunningInBackgroundChanged: (shouldKeepRunningInBackground) {
               controller.setKeepsRunningInBackground(
-                keepsRunningInBackground,
+                shouldKeepRunningInBackground,
                 trayMenu: context.trayMenu,
               );
             },

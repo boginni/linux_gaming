@@ -14,6 +14,4 @@ class RunningGamesStore {
     ...processesByGameId.keys,
     ...startingGameIds,
   };
-
-  void announceRunningGameIds() => runningGameIdsChanges.add(runningGameIds);
 }

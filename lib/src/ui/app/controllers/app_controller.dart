@@ -22,11 +22,11 @@ class AppController {
   final bool startsInBackground;
 
   Future<void> init({required TrayMenuEntity trayMenu}) async {
-    final keepsRunningInBackground = settings.get(
+    final shouldKeepRunningInBackground = settings.get(
       LinuxGamingSettings.keepsRunningInBackground,
     );
 
-    if (keepsRunningInBackground) {
+    if (shouldKeepRunningInBackground) {
       final trayResult = await trayRepository.keepRunning(trayMenu);
 
       if (trayResult.isFailure) {
@@ -42,20 +42,19 @@ class AppController {
       loginStartResult.failure.throwError();
     }
 
-    final shouldHideWindow =
-        startsInBackground && trayRepository.hidesOnExitRequest;
-
-    if (shouldHideWindow) {
-      final hideResult = await trayRepository.hideWindow();
-
-      if (hideResult.isFailure) {
-        hideResult.failure.throwError();
-      }
+    if (startsInBackground) {
+      await hideInsteadOfQuitting();
     }
   }
 
   Future<bool> hideInsteadOfQuitting() async {
-    if (trayRepository.hidesOnExitRequest == false) {
+    final hidesOnExitRequestResult = await trayRepository.hidesOnExitRequest();
+
+    if (hidesOnExitRequestResult.isFailure) {
+      hidesOnExitRequestResult.failure.throwError();
+    }
+
+    if (hidesOnExitRequestResult.success == false) {
       return false;
     }
 

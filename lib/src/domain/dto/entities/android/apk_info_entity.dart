@@ -34,15 +34,16 @@ class ApkInfoEntity {
     AndroidEnvironmentEntity environment,
   ) {
     final hasNativeCode = abis.isNotEmpty;
-    final sharesAnAbi = abis.any(environment.abis.contains);
-    final needsArmTranslation = hasNativeCode && sharesAnAbi == false;
-    final lacksPlayServices =
+    final hasSharedAbi = abis.any(environment.abis.contains);
+    final needsArmTranslation = hasNativeCode && hasSharedAbi == false;
+    final isMissingPlayServices =
         usesPlayServices && environment.hasPlayStore == false;
 
     return [
       if (needsArmTranslation)
         AndroidEnvironmentWarningEnum.needsArmTranslation,
-      if (lacksPlayServices) AndroidEnvironmentWarningEnum.lacksPlayServices,
+      if (isMissingPlayServices)
+        AndroidEnvironmentWarningEnum.lacksPlayServices,
     ];
   }
 

@@ -34,9 +34,9 @@ class RunnerTile extends StatelessWidget {
 
     final isFromSteam = runner.location == RunnerLocationEnum.steam;
     final isIdle = isBusy == false;
-    final showsCopyButton = isFromSteam && isAlreadyCopied == false && isIdle;
-    final showsCopiedChip = isFromSteam && isAlreadyCopied && isIdle;
-    final showsRemoveButton = runner.isInAppFolder && isIdle;
+    final isCopyButtonShown = isFromSteam && isAlreadyCopied == false && isIdle;
+    final isCopiedChipShown = isFromSteam && isAlreadyCopied && isIdle;
+    final isRemoveButtonShown = runner.isInAppFolder && isIdle;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
@@ -64,18 +64,18 @@ class RunnerTile extends StatelessWidget {
                   dimension: 24,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-              if (showsCopyButton)
+              if (isCopyButtonShown)
                 OutlinedButton.icon(
                   onPressed: onCopyToAppFolder,
                   icon: const Icon(Icons.download_for_offline_outlined),
                   label: Text(l10n.copy_into_the_app),
                 ),
-              if (showsCopiedChip)
+              if (isCopiedChipShown)
                 Chip(
                   avatar: const Icon(Icons.check, size: 16),
                   label: Text(l10n.copied),
                 ),
-              if (showsRemoveButton)
+              if (isRemoveButtonShown)
                 TextButton.icon(
                   onPressed: onRemoveCopy,
                   icon: const Icon(Icons.delete_outline),

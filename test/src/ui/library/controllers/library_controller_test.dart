@@ -44,7 +44,6 @@ void main() {
     libraryRepository = MockLibraryRepository();
     gameLaunchRepository = MockGameLaunchRepository();
     store = LibraryStore();
-    when(() => gameLaunchRepository.runningGameIds).thenReturn(const {});
     when(
       () => gameLaunchRepository.watchRunningGameIds(),
     ).thenAnswer((_) => const Stream.empty());
@@ -90,7 +89,6 @@ void main() {
     () async {
       final runningGameIdsChanges = StreamController<Set<String>>();
 
-      when(() => gameLaunchRepository.runningGameIds).thenReturn(const {});
       when(
         () => gameLaunchRepository.watchRunningGameIds(),
       ).thenAnswer((_) => runningGameIdsChanges.stream);

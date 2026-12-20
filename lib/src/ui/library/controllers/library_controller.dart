@@ -31,7 +31,6 @@ class LibraryController {
   }
 
   void watchRunningGames() {
-    store.runningGameIds = gameLaunchRepository.runningGameIds;
     store.runningGamesSubscription ??= gameLaunchRepository
         .watchRunningGameIds()
         .listen((runningGameIds) {

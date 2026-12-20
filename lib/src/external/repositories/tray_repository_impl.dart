@@ -34,7 +34,7 @@ class TrayRepositoryImpl implements TrayRepository {
       datasource.showIcon(
         iconAsset: iconAsset,
         menu: menu,
-        menuOnClick: isMacOS,
+        shouldOpenMenuOnClick: isMacOS,
         onOpen: datasource.showWindow,
         onQuit: () {
           store.quitting = true;
@@ -65,10 +65,16 @@ class TrayRepositoryImpl implements TrayRepository {
   }
 
   @override
-  bool get hidesOnExitRequest =>
-      store.running &&
-      !store.quitting &&
-      host.platform != HostPlatformEnum.macos;
+  Future<Result<bool>> hidesOnExitRequest() async {
+    try {
+      final isRunningOnMacOS = host.platform == HostPlatformEnum.macos;
+      final isKeptRunning = store.running && store.quitting == false;
+
+      return Result.success(isKeptRunning && isRunningOnMacOS == false);
+    } catch (e, s) {
+      return Result.failure(TrayFailure(e, s));
+    }
+  }
 
   @override
   Future<Result<void>> hideWindow() async {

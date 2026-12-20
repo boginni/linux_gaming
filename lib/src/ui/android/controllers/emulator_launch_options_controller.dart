@@ -54,19 +54,19 @@ class EmulatorLaunchOptionsController {
     store.gpuMode = gpuMode;
   }
 
-  void chooseToStartFromColdBoot(bool startsFromColdBoot) {
-    store.startsFromColdBoot = startsFromColdBoot;
+  void chooseToStartFromColdBoot(bool shouldStartFromColdBoot) {
+    store.startsFromColdBoot = shouldStartFromColdBoot;
   }
 
-  void chooseToSaveStateOnExit(bool savesStateOnExit) {
-    store.savesStateOnExit = savesStateOnExit;
+  void chooseToSaveStateOnExit(bool shouldSaveStateOnExit) {
+    store.savesStateOnExit = shouldSaveStateOnExit;
   }
 
-  void chooseToShowBootAnimation(bool showsBootAnimation) {
-    store.showsBootAnimation = showsBootAnimation;
+  void chooseToShowBootAnimation(bool shouldShowBootAnimation) {
+    store.showsBootAnimation = shouldShowBootAnimation;
   }
 
-  void chooseToPlayAudio(bool playsAudio) {
-    store.playsAudio = playsAudio;
+  void chooseToPlayAudio(bool shouldPlayAudio) {
+    store.playsAudio = shouldPlayAudio;
   }
 }
