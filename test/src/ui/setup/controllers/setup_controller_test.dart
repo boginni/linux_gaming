@@ -30,6 +30,8 @@ import 'package:linux_gaming/src/domain/repositories/runner_repository.dart';
 import 'package:linux_gaming/src/domain/settings/linux_gaming_settings.dart';
 import 'package:linux_gaming/src/ui/setup/controllers/setup_controller.dart';
 import 'package:linux_gaming/src/ui/setup/controllers/setup_icon_controller.dart';
+import 'package:linux_gaming/src/ui/setup/controllers/setup_games_folder_controller.dart';
+import 'package:linux_gaming/src/ui/setup/controllers/setup_launch_command_controller.dart';
 import 'package:linux_gaming/src/ui/setup/controllers/setup_launch_options_controller.dart';
 import 'package:linux_gaming/src/ui/setup/controllers/setup_store.dart';
 import 'package:mocktail/mocktail.dart';
@@ -143,19 +145,33 @@ void main() {
     );
   });
 
-  SetupController controllerFor(String? path) => SetupController(
-    gameFileRepository,
-    libraryRepository,
-    runnerRepository,
-    androidEnvironmentRepository,
-    gameLaunchRepository,
-    MockDesktopRepository(),
-    settings,
-    store: store,
-    launchOptionsController: SetupLaunchOptionsController(store: store),
-    iconController: SetupIconController(gameFileRepository, store: store),
-    path: path,
-  );
+  SetupController controllerFor(String? path) {
+    final launchOptionsController = SetupLaunchOptionsController(store: store);
+
+    return SetupController(
+      gameFileRepository,
+      libraryRepository,
+      runnerRepository,
+      androidEnvironmentRepository,
+      gameLaunchRepository,
+      MockDesktopRepository(),
+      store: store,
+      launchOptionsController: launchOptionsController,
+      iconController: SetupIconController(gameFileRepository, store: store),
+      gamesFolderController: SetupGamesFolderController(
+        gameFileRepository,
+        settings,
+        store: store,
+      ),
+      launchCommandController: SetupLaunchCommandController(
+        gameLaunchRepository,
+        MockDesktopRepository(),
+        store: store,
+        launchOptionsController: launchOptionsController,
+      ),
+      path: path,
+    );
+  }
 
   AddLibraryGameParamsEntity addedParams() =>
       verify(() => libraryRepository.addGame(captureAny())).captured.single
@@ -278,6 +294,13 @@ void main() {
     'given copying to the games folder is chosen when adding then the copy is what is saved',
     () async {
       final controller = controllerFor(gameFile.path);
+      const copiedGameFile = GameFileEntity(
+        id: 'game-1',
+        path: '/home/me/Games/Hollow/Game.exe',
+        name: 'Game',
+        folder: '/home/me/Games/Hollow',
+        kind: GameFileKindEnum.windows,
+      );
 
       when(
         () => gameFileRepository.copyGameFolder(
@@ -293,6 +316,13 @@ void main() {
 
         return const Result.success('/home/me/Games/Hollow/Game.exe');
       });
+      when(
+        () => gameFileRepository.readGameFile('/home/me/Games/Hollow/Game.exe'),
+      ).thenAnswer((_) async => const Result.success(copiedGameFile));
+
+      when(
+        () => gameFileRepository.extractIcon(copiedGameFile),
+      ).thenAnswer((_) async => const Result.success(null));
 
       await controller.init();
       store.copiesToGamesFolder = true;
@@ -303,7 +333,10 @@ void main() {
 
       expect(savedParams.path, '/home/me/Games/Hollow/Game.exe');
       expect(savedParams.replacedPath, gameFile.path);
-      expect((store.state as SetupStoreSuccessState).isWorking, isFalse);
+      expect(
+        (store.state as SetupStoreSuccessState).gameFile.path,
+        '/home/me/Games/Hollow/Game.exe',
+      );
     },
   );
 

@@ -1,6 +1,6 @@
 # Implementing the new architecture_lints
 
-Date: 2026-12-20. Checked against `feature_support_lib` at commit `8f8b434`.
+Date: 2026-12-20. Checked against `support_lib` at commit `8f8b434`.
 
 ## What changed here
 

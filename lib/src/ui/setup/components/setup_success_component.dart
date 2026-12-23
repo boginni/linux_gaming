@@ -4,13 +4,10 @@ import '../../../domain/dto/entities/library/game_file_kind_enum.dart';
 import '../../../domain/dto/entities/library/window_mode_enum.dart';
 import '../controllers/setup_store.dart';
 import '../controllers/setup_tab_enum.dart';
-import 'apk_info_component.dart';
 import 'setup_actions_footer_component.dart';
-import 'setup_advanced_tab_component.dart';
-import 'setup_general_tab_component.dart';
 import 'setup_header_component.dart';
+import 'setup_selected_tab_component.dart';
 import 'setup_tabs_widget.dart';
-import 'setup_window_tab_component.dart';
 
 class SetupSuccessComponent extends StatelessWidget {
   const SetupSuccessComponent({
@@ -31,6 +28,8 @@ class SetupSuccessComponent extends StatelessWidget {
     required this.onWindowSizeChosen,
     required this.onUsesMangoHudChanged,
     required this.onUsesGameModeChanged,
+    required this.onLaunchOptionsTyped,
+    required this.onCopyLaunchCommand,
     required this.onAddToLibrary,
     required this.onJustPlay,
     required this.onAddAndPlay,
@@ -53,6 +52,8 @@ class SetupSuccessComponent extends StatelessWidget {
   onWindowSizeChosen;
   final ValueChanged<bool> onUsesMangoHudChanged;
   final ValueChanged<bool> onUsesGameModeChanged;
+  final ValueChanged<String> onLaunchOptionsTyped;
+  final VoidCallback onCopyLaunchCommand;
   final VoidCallback onAddToLibrary;
   final VoidCallback onJustPlay;
   final VoidCallback onAddAndPlay;
@@ -83,42 +84,6 @@ class SetupSuccessComponent extends StatelessWidget {
         apkInfo != null && store.selectedAndroidEnvironmentId != null,
     };
 
-    final selectedTabContent = switch (selectedTab) {
-      SetupTabEnum.general => SetupGeneralTabComponent(
-        state: state,
-        copiesToGamesFolder: store.copiesToGamesFolder,
-        gamesFolder: store.gamesFolder,
-        selectedRunnerFolder: store.selectedRunnerFolder,
-        selectedAndroidEnvironmentId: store.selectedAndroidEnvironmentId,
-        onCopiesToGamesFolderChanged: onCopiesToGamesFolderChanged,
-        onChangeGamesFolder: onChangeGamesFolder,
-        onShowInFiles: onShowInFiles,
-        onRunnerSelected: onRunnerSelected,
-        onFindRunners: onFindRunners,
-        onAndroidEnvironmentSelected: onAndroidEnvironmentSelected,
-        onFindAndroidEnvironments: onFindAndroidEnvironments,
-      ),
-      SetupTabEnum.windowAndPerformance => SetupWindowTabComponent(
-        windowMode: store.windowMode,
-        windowWidth: store.windowWidth,
-        windowHeight: store.windowHeight,
-        usesMangoHud: store.usesMangoHud,
-        usesGameMode: store.usesGameMode,
-        onWindowModeChanged: onWindowModeChanged,
-        onWindowSizeChosen: onWindowSizeChosen,
-        onUsesMangoHudChanged: onUsesMangoHudChanged,
-        onUsesGameModeChanged: onUsesGameModeChanged,
-      ),
-      SetupTabEnum.advanced => SetupAdvancedTabComponent(
-        launchArguments: store.launchArguments,
-        environmentVariableLines: store.environmentVariableLines,
-      ),
-      SetupTabEnum.appDetails =>
-        apkInfo == null
-            ? const LinearProgressIndicator()
-            : ApkInfoComponent(apkInfo: apkInfo),
-    };
-
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -144,7 +109,26 @@ class SetupSuccessComponent extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: SingleChildScrollView(child: selectedTabContent),
+                child: SingleChildScrollView(
+                  child: SetupSelectedTabComponent(
+                    selectedTab: selectedTab,
+                    state: state,
+                    store: store,
+                    onCopiesToGamesFolderChanged: onCopiesToGamesFolderChanged,
+                    onChangeGamesFolder: onChangeGamesFolder,
+                    onShowInFiles: onShowInFiles,
+                    onRunnerSelected: onRunnerSelected,
+                    onFindRunners: onFindRunners,
+                    onAndroidEnvironmentSelected: onAndroidEnvironmentSelected,
+                    onFindAndroidEnvironments: onFindAndroidEnvironments,
+                    onWindowModeChanged: onWindowModeChanged,
+                    onWindowSizeChosen: onWindowSizeChosen,
+                    onUsesMangoHudChanged: onUsesMangoHudChanged,
+                    onUsesGameModeChanged: onUsesGameModeChanged,
+                    onLaunchOptionsTyped: onLaunchOptionsTyped,
+                    onCopyLaunchCommand: onCopyLaunchCommand,
+                  ),
+                ),
               ),
               SetupActionsFooterComponent(
                 isWorking: state.isWorking,

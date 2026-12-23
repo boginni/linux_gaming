@@ -59,13 +59,8 @@ class _LibraryPageState extends State<LibraryPage> {
   }
 
   Future<void> _openSetup(String gameFilePath) async {
-    final hasAddedGame = await context.pushRoute<bool>(
-      SetupRoute(path: gameFilePath),
-    );
-
-    if (hasAddedGame ?? false) {
-      await controller.loadGames();
-    }
+    await context.pushRoute<void>(SetupRoute(path: gameFilePath));
+    await controller.loadGames();
   }
 
   @override

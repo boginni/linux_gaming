@@ -47,6 +47,13 @@ class SettingsController {
     }
   }
 
+  void setFindsRunnersAtStartup(bool shouldFindRunnersAtStartup) {
+    settings.set(
+      LinuxGamingSettings.findsRunnersAtStartup,
+      shouldFindRunnersAtStartup,
+    );
+  }
+
   Future<void> setStartsAtLogin(bool shouldStartAtLogin) async {
     settings.set(LinuxGamingSettings.startsAtLogin, shouldStartAtLogin);
 

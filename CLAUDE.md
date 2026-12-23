@@ -11,7 +11,7 @@ The app opens on the **Library** (`ui/library`), its home: the games added, or a
 
 **Every path the app uses is shown, with Show in files** (`FolderPathWidget`, `DesktopRepository.showInFiles`: freedesktop `FileManager1.ShowItems`, else `xdg-open`). Anything needing root is **shown as commands to copy, never run** (`SetupCommandEntity`, per distribution from `/etc/os-release`).
 
-**Nothing is detected on its own** (the user's rule): runners and Android environments are searched only when a button asks, and the last search is saved (`SavedRunnersDatasource`, `SavedAndroidEnvironmentsDatasource`). **Settings → Background** has "Keep running in the background" (tray icon, closing hides the window; ported from vaibe_piano's tray) and "Start at login" (`~/.config/autostart/linux_gaming.desktop`, started with `--background`), both in `LinuxGamingSettings`.
+**Nothing is detected on its own** (the user's rule): runners and Android environments are searched only when a button asks, and the last search is saved (`SavedRunnersDatasource`, `SavedAndroidEnvironmentsDatasource`). The one exception, the user's choice: **Settings → Runners → Find runners at startup** (`LinuxGamingSettings.findsRunnersAtStartup`, on by default; `AppController.findRunnersIfAsked`), so builds umu-run downloads show up. **Settings → Background** has "Keep running in the background" (tray icon, closing hides the window; ported from vaibe_piano's tray) and "Start at login" (`~/.config/autostart/linux_gaming.desktop`, started with `--background`), both in `LinuxGamingSettings`.
 
 1. **Runners** (done: found in the app folder, Steam, Flatpak Steam and the system; `umu-run` checked; Steam builds can be copied into `<app data>/runners` with `cp -a`, and those copies removed). Next: download builds and check for updates.
 2. **Launching**: one Wine prefix per game, launched through `umu-run` (`PROTONPATH`, `WINEPREFIX`, `GAMEID`).
@@ -63,8 +63,8 @@ Verify with `dart analyze` (`flutter analyze` leaves out `architecture_lints`) a
 ## Platform
 
 Linux desktop is the target: running games needs Linux. **Like every project of this user, it must also build and run on the web**, where what needs the machine fails with a state of its own (`UnsupportedPlatformFailure` → "Running games needs Linux"), never a crash.
-- **`dart:io` is imported by `feature_support_lib`'s `platform_io` alone** (`avoid_dart_io`), not even in datasources. Datasources receive its `FileSystemDatasource`, `ProcessDatasource`, `HostPlatformDatasource` and `BackgroundWorkDatasource`, registered as lazy singletons in `AppDependencies`. Platform checks (`host.platform`) live only in `external/`.
-- Folders are browsed and shown with `feature_support_lib`'s file packages (`feature_custom_file_picker`'s components, `feature_file_picker`). **When this app needs something they or `platform_io` lack, warn the user** instead of working around it here; those changes are made in `feature_support_lib`. Known gaps: the executable's own path (read from `/proc/self/cmdline` in `LoginStartDatasource` meanwhile), folder copy with progress and symlinks (game folders are copied file by file in `GameFolderDatasource` meanwhile), moving a folder across disks, free disk space, symlinks (a Proton build holds ~2000), writing bytes (icons saved as base64 text meanwhile), reading part of a file (the whole `.exe` is read for its icon), a process's working directory (`env -C` in `GameLaunchDatasource` meanwhile). `LocalProcessException.exitCode` is the system's error number when a command can't start, not the 0 its doc says; tools are looked up with `command -v` first. The lints have no suffix for a `FilePickerPlugin`, so the app's is a `Reader` with its cache in a store. The user expects to split the file picker into a file manager and its components.
+- **`dart:io` is imported by `support_lib`'s `platform_io` alone** (`avoid_dart_io`), not even in datasources. Datasources receive its `FileSystemDatasource`, `ProcessDatasource`, `HostPlatformDatasource` and `BackgroundWorkDatasource`, registered as lazy singletons in `AppDependencies`. Platform checks (`host.platform`) live only in `external/`.
+- Folders are browsed and shown with `support_lib`'s file packages (`feature_custom_file_picker`'s components, `feature_file_picker`). **When this app needs something they or `platform_io` lack, warn the user** instead of working around it here; those changes are made in `support_lib`. Known gaps: the executable's own path (read from `/proc/self/cmdline` in `LoginStartDatasource` meanwhile), folder copy with progress and symlinks (game folders are copied file by file in `GameFolderDatasource` meanwhile), moving a folder across disks, free disk space, symlinks (a Proton build holds ~2000), writing bytes (icons saved as base64 text meanwhile), reading part of a file (the whole `.exe` is read for its icon), a process's working directory (`env -C` in `GameLaunchDatasource` meanwhile). `LocalProcessException.exitCode` is the system's error number when a command can't start, not the 0 its doc says; tools are looked up with `command -v` first. The lints have no suffix for a `FilePickerPlugin`, so the app's is a `Reader` with its cache in a store. The user expects to split the file picker into a file manager and its components.
 
 ## Workspace packages (`packages/`)
 
@@ -76,7 +76,7 @@ Each package is built to be **exported to another project as is**.
 | `app_assets` | Images, fonts and other assets | — |
 | `app_design_system` | Design-system widgets | `app_assets` |
 
-`error_handler_with_result` (`Result<T>`, the `Failure` hierarchy) and `custom_go_router` (typed routes over `go_router`) come from `../feature_support_lib/packages/`, by path, shared with other projects. Don't change them from here: that repository has its own `CLAUDE.md`.
+`error_handler_with_result` (`Result<T>`, the `Failure` hierarchy) and `custom_go_router` (typed routes over `go_router`) come from `../support_lib/packages/`, by path, shared with other projects. Don't change them from here: that repository has its own `CLAUDE.md`.
 
 - A package never imports the app (`package:linux_gaming/...`, renamed per project) or another package's `lib/src`. Edges only along the table; keep the graph shallow and acyclic and justify new edges.
 - Each package is complete: own `pubspec.yaml` (`resolution: workspace`), `README.md`, `CHANGELOG.md`, barrel file `lib/<package>.dart`, and code generation run from inside it. None has a `CHANGELOG.md` so far; add one when touching them.
@@ -180,7 +180,7 @@ The most important rules in this file: code is read far more often than it is wr
 
 - Follow `analysis_options.yaml` (relative imports, single quotes, trailing commas, `prefer_final_locals`, `unawaited_futures`, no `print`).
 - **No comments**, except `// BUG:`, `// TODO:` and `// REFACTOR:`, and `///` before a declaration for something truly non-obvious (a quirk, a measured threshold, a workaround).
-- `dart analyze` also runs `architecture_lints` (`../feature_support_lib`, its README lists every rule): new code follows them.
+- `dart analyze` also runs `architecture_lints` (`../support_lib`, its README lists every rule): new code follows them.
 - Enum types end with `Enum` and live in a file named after them: `ColorModeEnum` in `color_mode_enum.dart` (values stay plain: `ColorModeEnum.dark`). Generated code is exempt.
 - Prefer `const` constructors and immutable state.
 

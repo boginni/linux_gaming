@@ -30,6 +30,7 @@ class SetupStore extends ChangeNotifier
   final windowHeight = TextEditingController(text: '1080');
   final launchArguments = TextEditingController();
   final environmentVariableLines = TextEditingController();
+  final launchCommandPreview = TextEditingController();
 
   SetupStoreState get state => _state;
 
@@ -118,6 +119,7 @@ class SetupStore extends ChangeNotifier
     windowHeight.dispose();
     launchArguments.dispose();
     environmentVariableLines.dispose();
+    launchCommandPreview.dispose();
     super.dispose();
   }
 }

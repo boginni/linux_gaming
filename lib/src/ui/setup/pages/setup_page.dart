@@ -1,8 +1,6 @@
 import 'package:app_l10n/app_l10n.dart';
-import 'package:custom_go_router/custom_go_router.dart';
 import 'package:flutter/material.dart';
 
-import '../../library/library_route.dart';
 import '../components/setup_failure_component.dart';
 import '../components/setup_loading_component.dart';
 import '../components/setup_success_component.dart';
@@ -37,31 +35,49 @@ class _SetupPageState extends State<SetupPage> {
   Future<void> _addToLibrary() async {
     final addedGame = await controller.addToLibrary();
 
-    _leaveSetup(hasAddedGame: addedGame != null);
+    if (addedGame == null || !mounted) {
+      return;
+    }
+
+    _showMessage(context.l10n.saved_in_the_library);
   }
 
   Future<void> _justPlay() async {
     final hasStarted = await controller.justPlay();
 
-    _leaveSetup(hasAddedGame: false, hasLeft: hasStarted);
+    if (hasStarted == false || !mounted) {
+      return;
+    }
+
+    _showMessage(context.l10n.starting);
   }
 
   Future<void> _addAndPlay() async {
     final hasStarted = await controller.addAndPlay();
 
-    _leaveSetup(hasAddedGame: true, hasLeft: hasStarted);
-  }
-
-  void _leaveSetup({required bool hasAddedGame, bool hasLeft = true}) {
-    if (hasLeft == false || !mounted) {
+    if (hasStarted == false || !mounted) {
       return;
     }
 
-    final hasGoneBack = context.maybePop(hasAddedGame);
+    _showMessage(context.l10n.starting);
+  }
 
-    if (hasGoneBack == false) {
-      context.goToRoute(LibraryRoute());
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _copyLaunchCommand() async {
+    await controller.launchCommandController.copyLaunchCommand();
+
+    if (!mounted) {
+      return;
     }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.command_copied)),
+    );
   }
 
   Future<void> _chooseIcon() =>
@@ -88,8 +104,9 @@ class _SetupPageState extends State<SetupPage> {
               onLookForIcon: controller.iconController.lookForIcon,
               onChooseIcon: _chooseIcon,
               onCopiesToGamesFolderChanged:
-                  controller.chooseToCopyToGamesFolder,
-              onChangeGamesFolder: controller.changeGamesFolder,
+                  controller.gamesFolderController.chooseToCopyToGamesFolder,
+              onChangeGamesFolder:
+                  controller.gamesFolderController.changeGamesFolder,
               onShowInFiles: controller.showInFiles,
               onRunnerSelected: controller.selectRunner,
               onFindRunners: controller.findRunners,
@@ -103,6 +120,9 @@ class _SetupPageState extends State<SetupPage> {
                   controller.launchOptionsController.chooseToUseMangoHud,
               onUsesGameModeChanged:
                   controller.launchOptionsController.chooseToUseGameMode,
+              onLaunchOptionsTyped: (typedText) =>
+                  controller.launchCommandController.showLaunchCommand(),
+              onCopyLaunchCommand: _copyLaunchCommand,
               onAddToLibrary: _addToLibrary,
               onJustPlay: _justPlay,
               onAddAndPlay: _addAndPlay,

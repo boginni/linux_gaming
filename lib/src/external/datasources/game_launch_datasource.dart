@@ -27,18 +27,10 @@ class GameLaunchDatasource {
     required String runnerFolder,
     GameLaunchOptionsEntity launchOptions = const GameLaunchOptionsEntity(),
   }) async {
-    final prefixFolder = appFolders.prefixFolderOf(gameId);
-    final isProtonRunner = files.fileExists(files.join(runnerFolder, 'proton'));
-    final wineBinary = files.join(files.join(runnerFolder, 'bin'), 'wine');
-    final launchCommand = LaunchCommandModel.forGame(
+    final launchCommand = buildLaunchCommand(
+      gameId: gameId,
       gamePath: gamePath,
-      gameFolder: files.parentOf(gamePath),
-      runnerCommand: [if (isProtonRunner) umuLauncherCommand else wineBinary],
-      runnerEnvironment: {
-        'WINEPREFIX': prefixFolder,
-        if (isProtonRunner) 'PROTONPATH': runnerFolder,
-        if (isProtonRunner) 'GAMEID': umuGameId,
-      },
+      runnerFolder: runnerFolder,
       launchOptions: launchOptions,
     );
 
@@ -55,12 +47,36 @@ class GameLaunchDatasource {
       }
     }
 
-    await files.createFolder(prefixFolder);
+    await files.createFolder(appFolders.prefixFolderOf(gameId));
 
     return processes.start(
       launchCommand.program,
       launchCommand.arguments,
       environment: launchCommand.environment,
+    );
+  }
+
+  /// Returns the command [startGame] runs, without running it.
+  LaunchCommandModel buildLaunchCommand({
+    required String gameId,
+    required String gamePath,
+    required String runnerFolder,
+    required GameLaunchOptionsEntity launchOptions,
+  }) {
+    final prefixFolder = appFolders.prefixFolderOf(gameId);
+    final isProtonRunner = files.fileExists(files.join(runnerFolder, 'proton'));
+    final wineBinary = files.join(files.join(runnerFolder, 'bin'), 'wine');
+
+    return LaunchCommandModel.forGame(
+      gamePath: gamePath,
+      gameFolder: files.parentOf(gamePath),
+      runnerCommand: [if (isProtonRunner) umuLauncherCommand else wineBinary],
+      runnerEnvironment: {
+        'WINEPREFIX': prefixFolder,
+        if (isProtonRunner) 'PROTONPATH': runnerFolder,
+        if (isProtonRunner) 'GAMEID': umuGameId,
+      },
+      launchOptions: launchOptions,
     );
   }
 }

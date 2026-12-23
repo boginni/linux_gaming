@@ -89,6 +89,40 @@ void main() {
   );
 
   test(
+    'given a game with spaces in its path when shown as shell text then it can be pasted in a terminal',
+    () {
+      final launchCommand = LaunchCommandModel.forGame(
+        gamePath: '/games/Venus/Course to Venus!.exe',
+        gameFolder: '/games/Venus',
+        runnerCommand: ['umu-run'],
+        runnerEnvironment: {'WINEPREFIX': '/prefix', 'GAMEID': 'umu-default'},
+        launchOptions: const GameLaunchOptionsEntity(
+          environmentVariableLines: 'WINEDLLOVERRIDES="winhttp=n,b"',
+        ),
+      );
+
+      expect(
+        launchCommand.toShellText(),
+        'cd /games/Venus\n'
+        'WINEPREFIX=/prefix \\\n'
+        'GAMEID=umu-default \\\n'
+        'WINEDLLOVERRIDES=winhttp=n,b \\\n'
+        "umu-run '/games/Venus/Course to Venus!.exe'",
+      );
+    },
+  );
+
+  test(
+    'given words with and without special characters when quoted for a shell then only the special ones get quotes',
+    () {
+      expect(LaunchCommandModel.quoteForShell('/games/a.exe'), '/games/a.exe');
+      expect(LaunchCommandModel.quoteForShell('My Game'), "'My Game'");
+      expect(LaunchCommandModel.quoteForShell("it's"), r"'it'\''s'");
+      expect(LaunchCommandModel.quoteForShell(''), "''");
+    },
+  );
+
+  test(
     'given saved launch options when read back from JSON then nothing changes',
     () {
       const launchOptions = GameLaunchOptionsEntity(

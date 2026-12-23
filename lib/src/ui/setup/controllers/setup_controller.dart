@@ -1,5 +1,3 @@
-import 'package:feature_settings/feature_settings.dart';
-
 import '../../../domain/dto/entities/library/game_file_entity.dart';
 import '../../../domain/dto/entities/library/game_file_kind_enum.dart';
 import '../../../domain/dto/entities/library/library_game_entity.dart';
@@ -13,8 +11,9 @@ import '../../../domain/repositories/game_file_repository.dart';
 import '../../../domain/repositories/game_launch_repository.dart';
 import '../../../domain/repositories/library_repository.dart';
 import '../../../domain/repositories/runner_repository.dart';
-import '../../../domain/settings/linux_gaming_settings.dart';
+import 'setup_games_folder_controller.dart';
 import 'setup_icon_controller.dart';
+import 'setup_launch_command_controller.dart';
 import 'setup_launch_options_controller.dart';
 import 'setup_store.dart';
 import 'setup_tab_enum.dart';
@@ -26,11 +25,12 @@ class SetupController {
     this.runnerRepository,
     this.androidEnvironmentRepository,
     this.gameLaunchRepository,
-    this.desktopRepository,
-    this.settings, {
+    this.desktopRepository, {
     required this.store,
     required this.launchOptionsController,
     required this.iconController,
+    required this.launchCommandController,
+    required this.gamesFolderController,
     required this.path,
   });
 
@@ -40,10 +40,11 @@ class SetupController {
   final AndroidEnvironmentRepository androidEnvironmentRepository;
   final GameLaunchRepository gameLaunchRepository;
   final DesktopRepository desktopRepository;
-  final Settings settings;
   final SetupStore store;
   final SetupLaunchOptionsController launchOptionsController;
   final SetupIconController iconController;
+  final SetupLaunchCommandController launchCommandController;
+  final SetupGamesFolderController gamesFolderController;
   final String? path;
 
   Future<void> init() async {
@@ -64,6 +65,10 @@ class SetupController {
       failure.throwError();
     }
 
+    await readGameFileAt(path);
+  }
+
+  Future<void> readGameFileAt(String path) async {
     store.state = SetupStoreState.loading();
 
     final result = await gameFileRepository.readGameFile(path);
@@ -78,7 +83,7 @@ class SetupController {
     store.nameInLibrary.text = gameFile.name;
     store.state = SetupStoreState.success(gameFile);
 
-    await _findGamesFolder();
+    await gamesFolderController.findGamesFolder();
     await _loadWhatWasSavedFor(gameFile);
 
     switch (gameFile.kind) {
@@ -119,25 +124,6 @@ class SetupController {
     store.selectedRunnerFolder = savedGame.runnerFolder;
     store.selectedAndroidEnvironmentId = savedGame.androidEnvironmentId;
     launchOptionsController.showSavedOptions(savedGame.launchOptions);
-  }
-
-  Future<void> _findGamesFolder() async {
-    final chosenGamesFolder = settings.get(LinuxGamingSettings.gamesFolder);
-
-    if (chosenGamesFolder != null) {
-      store.gamesFolder = chosenGamesFolder;
-
-      return;
-    }
-
-    final defaultFolderResult = await gameFileRepository
-        .findDefaultGamesFolder();
-
-    if (defaultFolderResult.isFailure) {
-      defaultFolderResult.failure.throwError();
-    }
-
-    store.gamesFolder = defaultFolderResult.success;
   }
 
   Future<void> _loadSavedRunners() async {
@@ -264,49 +250,6 @@ class SetupController {
     }
   }
 
-  Future<void> chooseToCopyToGamesFolder(bool shouldCopyToGamesFolder) async {
-    store.copiesToGamesFolder = shouldCopyToGamesFolder;
-
-    final state = store.state;
-    final needsFolderSummary =
-        shouldCopyToGamesFolder &&
-        state is SetupStoreSuccessState &&
-        state.folderSummary == null;
-
-    if (needsFolderSummary) {
-      final summaryResult = await gameFileRepository.measureGameFolder(
-        state.gameFile.folder,
-      );
-
-      if (summaryResult.isFailure) {
-        summaryResult.failure.throwError();
-      }
-
-      final measuredState = store.state;
-
-      if (measuredState is SetupStoreSuccessState) {
-        store.state = measuredState.copyWith(
-          folderSummary: summaryResult.success,
-        );
-      }
-    }
-  }
-
-  Future<void> changeGamesFolder() async {
-    final folderResult = await gameFileRepository.pickGamesFolder();
-
-    if (folderResult.isFailure) {
-      folderResult.failure.throwError();
-    }
-
-    final pickedFolder = folderResult.success;
-
-    if (pickedFolder != null) {
-      settings.set(LinuxGamingSettings.gamesFolder, pickedFolder);
-      store.gamesFolder = pickedFolder;
-    }
-  }
-
   Future<void> showInFiles(String path) async {
     final showResult = await desktopRepository.showInFiles(path);
 
@@ -315,8 +258,12 @@ class SetupController {
     }
   }
 
-  void selectTab(SetupTabEnum tab) {
+  Future<void> selectTab(SetupTabEnum tab) async {
     store.selectedTab = tab;
+
+    if (tab == SetupTabEnum.advanced) {
+      await launchCommandController.showLaunchCommand();
+    }
   }
 
   void selectRunner(String runnerFolder) {
@@ -391,7 +338,13 @@ class SetupController {
       addResult.failure.throwError();
     }
 
-    store.state = state.copyWith(isWorking: false);
+    final hasCopiedGameFolder = gameFilePath != gameFile.path;
+
+    if (hasCopiedGameFolder) {
+      await readGameFileAt(gameFilePath);
+    } else {
+      store.state = state.copyWith(isWorking: false, isInLibrary: true);
+    }
 
     return addResult.success;
   }

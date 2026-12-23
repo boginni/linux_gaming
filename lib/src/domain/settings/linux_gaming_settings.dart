@@ -13,12 +13,18 @@ class LinuxGamingSettings extends SettingsPlugin {
     defaultValue: false,
   );
 
+  static const findsRunnersAtStartup = BoolSettingEntity(
+    'findsRunnersAtStartup',
+    defaultValue: true,
+  );
+
   static const gamesFolder = OptionalTextSettingEntity('gamesFolder');
 
   @override
   List<SettingEntity<Object?>> get settings => const [
     keepsRunningInBackground,
     startsAtLogin,
+    findsRunnersAtStartup,
     gamesFolder,
   ];
 }

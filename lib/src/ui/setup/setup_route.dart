@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../app/app_dependencies.dart';
 import 'controllers/setup_controller.dart';
+import 'controllers/setup_games_folder_controller.dart';
 import 'controllers/setup_icon_controller.dart';
+import 'controllers/setup_launch_command_controller.dart';
 import 'controllers/setup_launch_options_controller.dart';
 import 'controllers/setup_store.dart';
 import 'pages/setup_page.dart';
@@ -31,6 +33,9 @@ class SetupRoute extends AppRoute {
   final String? path;
 
   late final store = SetupStore();
+  late final launchOptionsController = SetupLaunchOptionsController(
+    store: store,
+  );
 
   @override
   String toPath() => Uri(
@@ -48,12 +53,22 @@ class SetupRoute extends AppRoute {
         AppDependencies.get(),
         AppDependencies.get(),
         AppDependencies.get(),
-        AppDependencies.get(),
         store: store,
-        launchOptionsController: SetupLaunchOptionsController(store: store),
+        launchOptionsController: launchOptionsController,
         iconController: SetupIconController(
           AppDependencies.get(),
           store: store,
+        ),
+        gamesFolderController: SetupGamesFolderController(
+          AppDependencies.get(),
+          AppDependencies.get(),
+          store: store,
+        ),
+        launchCommandController: SetupLaunchCommandController(
+          AppDependencies.get(),
+          AppDependencies.get(),
+          store: store,
+          launchOptionsController: launchOptionsController,
         ),
         path: path,
       ),

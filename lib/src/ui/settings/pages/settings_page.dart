@@ -7,6 +7,7 @@ import '../../../domain/settings/linux_gaming_settings.dart';
 import '../../app/extensions/tray_menu_extension.dart';
 import '../components/appearance_settings_component.dart';
 import '../components/background_settings_component.dart';
+import '../components/runners_settings_component.dart';
 import '../components/settings_failure_component.dart';
 import '../controllers/settings_controller.dart';
 
@@ -71,6 +72,19 @@ class SettingsPage extends StatelessWidget {
               );
             },
             onStartsAtLoginChanged: controller.setStartsAtLogin,
+          ),
+        ],
+      ),
+      SettingsSectionEntity(
+        id: 'runners',
+        title: context.l10n.runners,
+        icon: Icons.sports_esports_outlined,
+        children: [
+          RunnersSettingsComponent(
+            findsRunnersAtStartup: settings.get(
+              LinuxGamingSettings.findsRunnersAtStartup,
+            ),
+            onFindsRunnersAtStartupChanged: controller.setFindsRunnersAtStartup,
           ),
         ],
       ),

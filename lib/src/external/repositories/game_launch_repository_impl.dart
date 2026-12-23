@@ -54,6 +54,31 @@ class GameLaunchRepositoryImpl implements GameLaunchRepository {
     }
   }
 
+  @override
+  Future<Result<String?>> describeLaunchCommand(
+    PlayGameParamsEntity params,
+  ) async {
+    try {
+      final runnerFolder = params.runnerFolder;
+      final isWindowsGame = params.kind == GameFileKindEnum.windows;
+
+      if (isWindowsGame == false || runnerFolder == null) {
+        return const Result.success(null);
+      }
+
+      final launchCommand = windowsDatasource.buildLaunchCommand(
+        gameId: params.gameId,
+        gamePath: params.path,
+        runnerFolder: runnerFolder,
+        launchOptions: params.launchOptions,
+      );
+
+      return Result.success(launchCommand.toShellText());
+    } catch (error, stackTrace) {
+      return Result.failureFromCatch(error, stackTrace);
+    }
+  }
+
   Future<Result<void>> playWindowsGame(PlayGameParamsEntity params) async {
     final startedGame = await windowsDatasource.startGame(
       gameId: params.gameId,

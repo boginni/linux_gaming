@@ -19,6 +19,7 @@ Future<void> main(List<String> arguments) async {
     settings,
     AppDependencies.get(),
     AppDependencies.get(),
+    AppDependencies.get(),
     appRoutes: AppDependencies.get(),
     startsInBackground: arguments.contains('--background'),
   );

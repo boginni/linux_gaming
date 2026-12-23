@@ -4,16 +4,35 @@ import 'launch_arguments_model.dart';
 
 class LaunchCommandModel {
   const LaunchCommandModel({
-    required this.program,
-    required this.arguments,
+    required this.workingFolder,
+    required this.runCommand,
     required this.environment,
     required this.toolsThatMustBeInstalled,
   });
 
-  final String program;
-  final List<String> arguments;
+  final String workingFolder;
+  final List<String> runCommand;
   final Map<String, String> environment;
   final List<String> toolsThatMustBeInstalled;
+
+  String get program => 'env';
+
+  List<String> get arguments => ['-C', workingFolder, ...runCommand];
+
+  /// Returns the command as terminal lines, run from [workingFolder].
+  String toShellText() {
+    final environmentLines = [
+      for (final variable in environment.entries)
+        '${variable.key}=${quoteForShell(variable.value)} \\',
+    ];
+    final commandLine = runCommand.map(quoteForShell).join(' ');
+
+    return [
+      'cd ${quoteForShell(workingFolder)}',
+      ...environmentLines,
+      commandLine,
+    ].join('\n');
+  }
 
   /// Builds the command that starts [gamePath] with [launchOptions].
   ///
@@ -40,10 +59,8 @@ class LaunchCommandModel {
     final wrapperCommand = launchArguments.wrapperCommand;
 
     return LaunchCommandModel(
-      program: 'env',
-      arguments: [
-        '-C',
-        gameFolder,
+      workingFolder: gameFolder,
+      runCommand: [
         ...wrapperCommand,
         if (launchOptions.usesGameMode) 'gamemoderun',
         if (isInGamescope) ...[
@@ -106,5 +123,20 @@ class LaunchCommandModel {
         isLongEnoughToBeQuoted && (isDoubleQuoted || isSingleQuoted);
 
     return isQuoted ? typedText.substring(1, typedText.length - 1) : typedText;
+  }
+
+  /// Returns [word] quoted for a shell, only when it needs quotes.
+  static String quoteForShell(String word) {
+    final isSafeWithoutQuotes = RegExp(
+      r'^[A-Za-z0-9_@%+=:,./-]+$',
+    ).hasMatch(word);
+
+    if (isSafeWithoutQuotes) {
+      return word;
+    }
+
+    final singleQuoteEscaped = word.replaceAll("'", r"'\''");
+
+    return "'$singleQuoteEscaped'";
   }
 }
