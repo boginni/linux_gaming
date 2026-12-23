@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import '../../../domain/dto/entities/android/emulator_gpu_mode_enum.dart';
 import '../../../domain/dto/entities/android/emulator_launch_options_entity.dart';
-import 'launch_command_model.dart';
+import 'launch_arguments_model.dart';
 
 class EmulatorLaunchOptionsModel {
   const EmulatorLaunchOptionsModel(this.launchOptions);
@@ -95,7 +95,7 @@ class EmulatorLaunchOptionsModel {
       if (launchOptions.savesStateOnExit == false) '-no-snapshot-save',
       if (launchOptions.showsBootAnimation == false) '-no-boot-anim',
       if (launchOptions.playsAudio == false) '-no-audio',
-      ...LaunchCommandModel.splitLaunchArguments(launchOptions.extraArguments),
+      ...LaunchArgumentsModel.splitWords(launchOptions.extraArguments),
     ];
   }
 }

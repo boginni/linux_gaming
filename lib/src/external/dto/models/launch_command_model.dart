@@ -1,5 +1,6 @@
 import '../../../domain/dto/entities/library/game_launch_options_entity.dart';
 import '../../../domain/dto/entities/library/window_mode_enum.dart';
+import 'launch_arguments_model.dart';
 
 class LaunchCommandModel {
   const LaunchCommandModel({
@@ -33,13 +34,17 @@ class LaunchCommandModel {
     final windowMode = launchOptions.windowMode;
     final isInVirtualDesktop = windowMode == WindowModeEnum.wineVirtualDesktop;
     final isInGamescope = windowMode == WindowModeEnum.gamescope;
-    final gameArguments = splitLaunchArguments(launchOptions.launchArguments);
+    final launchArguments = LaunchArgumentsModel.parse(
+      launchOptions.launchArguments,
+    );
+    final wrapperCommand = launchArguments.wrapperCommand;
 
     return LaunchCommandModel(
       program: 'env',
       arguments: [
         '-C',
         gameFolder,
+        ...wrapperCommand,
         if (launchOptions.usesGameMode) 'gamemoderun',
         if (isInGamescope) ...[
           'gamescope',
@@ -59,28 +64,21 @@ class LaunchCommandModel {
           '/desktop=$virtualDesktopName,$windowSize',
         ],
         gamePath,
-        ...gameArguments,
+        ...launchArguments.gameArguments,
       ],
       environment: {
         ...runnerEnvironment,
         if (launchOptions.usesMangoHud) 'MANGOHUD': '1',
+        ...launchArguments.environment,
         ...readEnvironmentVariables(launchOptions.environmentVariableLines),
       },
       toolsThatMustBeInstalled: [
+        if (wrapperCommand.isNotEmpty) wrapperCommand.first,
         if (launchOptions.usesGameMode) 'gamemoderun',
         if (isInGamescope) 'gamescope',
         if (launchOptions.usesMangoHud) 'mangohud',
       ],
     );
-  }
-
-  static List<String> splitLaunchArguments(String launchArguments) {
-    final argumentPattern = RegExp(r'''"([^"]*)"|'([^']*)'|(\S+)''');
-
-    return [
-      for (final match in argumentPattern.allMatches(launchArguments))
-        match.group(1) ?? match.group(2) ?? match.group(3) ?? '',
-    ];
   }
 
   static Map<String, String> readEnvironmentVariables(String variablesText) {
@@ -91,10 +89,22 @@ class LaunchCommandModel {
       final name = equalsIndex > 0 ? line.substring(0, equalsIndex).trim() : '';
 
       if (name.isNotEmpty) {
-        variables[name] = line.substring(equalsIndex + 1).trim();
+        final typedVariableValue = line.substring(equalsIndex + 1).trim();
+
+        variables[name] = withoutSurroundingQuotes(typedVariableValue);
       }
     }
 
     return variables;
+  }
+
+  static String withoutSurroundingQuotes(String typedText) {
+    final isLongEnoughToBeQuoted = typedText.length >= 2;
+    final isDoubleQuoted = typedText.startsWith('"') && typedText.endsWith('"');
+    final isSingleQuoted = typedText.startsWith("'") && typedText.endsWith("'");
+    final isQuoted =
+        isLongEnoughToBeQuoted && (isDoubleQuoted || isSingleQuoted);
+
+    return isQuoted ? typedText.substring(1, typedText.length - 1) : typedText;
   }
 }

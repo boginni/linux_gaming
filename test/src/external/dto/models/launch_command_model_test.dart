@@ -6,18 +6,6 @@ import 'package:linux_gaming/src/external/dto/models/launch_command_model.dart';
 
 void main() {
   test(
-    'given quoted launch arguments when split then quoted parts stay whole',
-    () {
-      expect(
-        LaunchCommandModel.splitLaunchArguments(
-          '-windowed  -config "My Config.ini" \'-a b\'',
-        ),
-        ['-windowed', '-config', 'My Config.ini', '-a b'],
-      );
-    },
-  );
-
-  test(
     'given environment lines when read then names without a value are kept and blank lines skipped',
     () {
       expect(
@@ -26,6 +14,46 @@ void main() {
         ),
         {'DXVK_HUD': 'fps', 'PROTON_LOG': '1', 'EMPTY': ''},
       );
+    },
+  );
+
+  test(
+    'given a quoted value in the environment lines when read then the quotes are removed',
+    () {
+      expect(
+        LaunchCommandModel.readEnvironmentVariables(
+          'WINEDLLOVERRIDES="version=n,b"\nDXVK_HUD=\'fps\'',
+        ),
+        {'WINEDLLOVERRIDES': 'version=n,b', 'DXVK_HUD': 'fps'},
+      );
+    },
+  );
+
+  test(
+    'given Steam-style launch arguments when building the command then variables go to the environment, the wrapper before the runner and the rest to the game',
+    () {
+      final launchCommand = LaunchCommandModel.forGame(
+        gamePath: '/games/Hollow/Game.exe',
+        gameFolder: '/games/Hollow',
+        runnerCommand: ['umu-run'],
+        runnerEnvironment: {'WINEPREFIX': '/prefix'},
+        launchOptions: const GameLaunchOptionsEntity(
+          launchArguments:
+              'WINEDLLOVERRIDES="version=n,b" strace -f %command% -windowed',
+        ),
+      );
+
+      expect(launchCommand.arguments, [
+        '-C',
+        '/games/Hollow',
+        'strace',
+        '-f',
+        'umu-run',
+        '/games/Hollow/Game.exe',
+        '-windowed',
+      ]);
+      expect(launchCommand.environment['WINEDLLOVERRIDES'], 'version=n,b');
+      expect(launchCommand.toolsThatMustBeInstalled, ['strace']);
     },
   );
 

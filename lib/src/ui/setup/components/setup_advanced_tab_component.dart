@@ -24,9 +24,10 @@ class SetupAdvancedTabComponent extends StatelessWidget {
           title: l10n.launch_arguments,
           child: TextField(
             controller: launchArguments,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
+              helperText: l10n.like_steams_launch_options,
               hintText: '-windowed -nointro',
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
           ),
         ),
